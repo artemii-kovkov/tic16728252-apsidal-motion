@@ -1,0 +1,15 @@
+{
+  "title": "Apsidal motion in the eccentric eclipsing binary TIC 16728252: code and measurements",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Kovkov, Artemii",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0008-0584-1470"
+    }
+  ],
+  "description": "<p>Analysis code and measurements showing apsidal motion in the eccentric eclipsing binary TIC 16728252 (Gaia DR3 2067846574853004672), based on TESS photometry (2019&ndash;2024) and Gaia DR3 epoch photometry (2014&ndash;2017).</p><p>Main result: d&omega;/dt = 1.8 &plusmn; 0.2 (stat) &plusmn; 0.4 (sys) deg/yr, apsidal period U &asymp; 200 yr, e = 0.19 &plusmn; 0.02.</p><p>The repository includes the eclipse model (validated against an analytic disk-overlap formula and against batman), eclipse timing, a joint physical fit, robustness tests, the Gaia check and the accompanying research note. The code was developed with the assistance of an AI model (Claude, Anthropic) under the author's direction.</p>",
+  "license": "MIT",
+  "keywords": ["eclipsing binaries", "apsidal motion", "TESS", "Gaia", "time-domain astronomy"],
+  "access_right": "open"
+}
