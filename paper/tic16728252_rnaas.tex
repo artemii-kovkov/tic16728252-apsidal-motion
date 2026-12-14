@@ -1,0 +1,92 @@
+\documentclass[RNAAS]{aastex631}
+
+\begin{document}
+
+\title{Apsidal Motion in the Eccentric Eclipsing Binary TIC 16728252 from TESS and Gaia Photometry}
+
+\author[0009-0008-0584-1470]{Artemii Kovkov}
+\affiliation{Independent researcher}
+\correspondingauthor{Artemii Kovkov}
+\email{artemii.kovkov.astro@gmail.com}
+
+\keywords{Eclipsing binary stars (444) --- Apsidal motion (62) --- Eccentricity (441)}
+
+\section{Introduction}
+
+Apsidal motion, the slow rotation of the line of apsides of an eccentric binary orbit, arises from tidal and rotational distortion of the components, from general relativity, and possibly from a third body \citep{Sterne1939,ClaretGimenez2010}. Its rate constrains stellar internal structure and can reveal unseen companions. The multi-year baseline of TESS \citep{Ricker2015} now enables such measurements for many detached eclipsing binaries \citep[e.g.,][]{Baroch2021}. A recent systematic TESS search \citep{Thornton2026} drew its sample from the Gaia DR3 eclipsing-binary candidates \citep{Mowlavi2023} and excluded systems with out-of-eclipse variability or parallax $<1$\,mas. Binaries outside these criteria therefore remain largely unexamined.
+
+We report apsidal motion in TIC 16728252 (Gaia DR3 2067846574853004672; $\alpha=307.79394^\circ$, $\delta=+41.53152^\circ$; $T=9.51$; parallax 0.55\,mas). The star is listed as an eclipsing binary with $P\approx4.85$\,d in the TESS EB catalog \citep{Prsa2022}. It is absent from the Gaia DR3 eclipsing-binary table, where the Gaia variability classifier assigned it to the BE/GCAS class with a low score of 0.32. We found no published measurement of its eccentricity or apsidal motion. The system was first flagged by an automated, AI-assisted anomaly search of TESS Sector 14 light curves. That flag rested on a coarse timing estimate from binned data, and the analysis below revealed the slow displacement of the secondary eclipse.
+
+\section{Data and Method}
+
+We used SPOC 2-min PDCSAP light curves from Sectors 14 and 15 (2019), 41 (2021), 55 (2022) and 75 (2024), retrieved with Lightkurve \citep{Lightkurve2018} from MAST \citep{MAST_TESS}. Out-of-eclipse variability of 1--2\% is present.
+
+A Gaia source with $G=13.1$ lies 1.1$''$ away and is unresolved by TESS. The SPOC crowding correction (CROWDSAP $\approx0.92$--0.93) already removes its light. The neighbor would need eclipses $\gtrsim80\%$ deep to produce the 7\% primary eclipse, and the fitted third light is consistent with zero. The difference between in-eclipse and out-of-eclipse flux-weighted centroids is $\leq0.17''$ in all sectors. In addition, the Gaia $G$-band epoch photometry, which separates the two stars, shows the secondary eclipse on the target at full depth ($-4.6\%$, $\approx9\sigma$). We therefore attribute the eclipses to TIC 16728252. Each of 44 complete eclipses (22 primary, 22 secondary) was cut to $\pm0.42$\,d and normalized by a linear baseline fitted outside eclipse.
+
+The eclipses were modeled with two spherical stars on a Keplerian eccentric orbit, using quadratic limb darkening. The fractional radii $r_1$ and $r_2$, the inclination $i$, the surface-brightness ratio $J$ and the period $P$ were shared by all sectors. Each sector had its own $e\cos\omega$, $e\sin\omega$ and epoch. Our eclipse code reproduces the analytic overlap area of two uniform disks to a relative precision of $10^{-4}$. For a dark secondary it matches batman \citep{Kreidberg2015} on the same eccentric orbit to within $4\times10^{-5}$ in flux.
+
+The fits reach a reduced $\chi^2\approx10$ because of the stellar variability. Per-sector statistical uncertainties were therefore taken as the larger of the rescaled covariance errors and leave-one-eclipse-out jackknife errors. We estimated systematic errors by repeating the fit in six variants: (i) limb darkening appropriate for a hot star \citep{Claret2017}, (ii) free limb darkening, (iii) free third light, (iv) quadratic baselines, (v) a narrower window, and (vi) free limb darkening and free third light together.
+
+\section{Results}
+
+The baseline solution gives $r_1=0.289$, $r_2=0.085$, $i=78.2^\circ$, $J=0.53$ and $P=4.852403$\,d. Third light is negligible ($<1\%$) when left free. The secondary eclipse is a total occultation (Figure~\ref{fig:1}a). Its phase relative to the primary increases monotonically from 0.4256 (2019.6) to 0.4396 (2024.1). The implied rate $d(e\cos\omega)/dt=+0.0050\pm0.0002$\,yr$^{-1}$ is identical, to within $\pm0.0001$, in all seven model variants.
+
+The eccentricity is constant in time, with $e=0.19\pm0.02$ (the range across variants). The argument of periastron advances from $\omega\approx235^\circ$ to $243^\circ$ (Figure~\ref{fig:1}b), giving
+\begin{equation}
+\dot\omega = 1.8 \pm 0.2\,(\mathrm{stat}) \pm 0.4\,(\mathrm{sys})\ \mathrm{deg\,yr^{-1}},
+\end{equation}
+which corresponds to an apsidal period $U\approx200$\,yr (160--270\,yr, 1$\sigma$). The systematic term is the standard deviation over the model variants. It is dominated by $e\sin\omega$, which depends on the eclipse durations and hence on the baseline treatment.
+
+\textit{Independent check.} The Gaia DR3 epoch photometry \citep{Gaia2023} of the star (47 epochs, 2014.7--2017.4) includes four points on the ingress and egress of the secondary eclipse. We fixed the eclipse shape to the TESS solution and the primary epoch to the TESS primary ephemeris, whose O$-$C scatter over 2019--2024 is below 8\,min. Fitting $e\cos\omega$ then gives $-0.130^{+0.006}_{-0.013}$ at epoch 2016.2. This value agrees with the TESS trend extrapolated to the same epoch ($-0.126$) and excludes the 2019 TESS value ($-0.108$) at $\Delta\chi^2\approx10$ (Figure~\ref{fig:1}b). The displacement is thus confirmed by a second instrument over a 9.4-yr baseline. Because the measurement uses the separation between the secondary and primary eclipses, it is insensitive to light-travel-time effects from a possible distant companion, which shift both eclipses equally.
+
+\textit{Out-of-eclipse light curve.} A harmonic fit outside eclipses gives a $\cos2\phi$ (ellipsoidal) amplitude of only $\sim$0.2\%, so the spherical approximation is adequate at first order. A $\cos\phi$ term of $\sim$0.55\% is stable in all sectors and is probably due to reflection. Within the eclipse windows the linear baselines largely absorb both signals, and the residual effect is included in the systematic error.
+
+\section{Discussion}
+
+A constant eccentricity with a steadily advancing $\omega$ is the signature of apsidal motion. The measured rate is $0.024\pm0.006$\,deg per cycle. We compared it with the classical tidal and rotational term \citep{Sterne1939,ClaretGimenez2010} computed from our fractional radii, adopting total masses of 3--12\,$M_\odot$, mass ratios of 0.3--0.5, $\log k_2$ between $-2.2$ and $-2.7$, and rotation synchronized with the mean or periastron angular velocity. This gives 0.011--0.062\,deg\,cycle$^{-1}$ ($U\approx80$--440\,yr), with central values of 0.019--0.030\,deg\,cycle$^{-1}$. The general-relativistic contribution \citep{Gimenez1985} is only $\sim$2\%. The observed rate is therefore fully consistent with classical apsidal motion and does not require a third body. A precise test of $k_2$ needs the component masses.
+
+The TIC lists $T_\mathrm{eff}\approx10\,350$\,K and $R\approx31\,R_\odot$ at $\sim$1.7\,kpc. That radius is incompatible with $r_1\approx0.29$, and it is probably biased by extinction in Cygnus or by blending. The main limitations of this note are the spherical-star approximation, the effect of variability on individual eclipses and the absence of spectroscopy. Radial velocities and future TESS sectors would allow a full physical solution and a test of the internal-structure constants. We encourage such follow-up.
+
+\begin{figure}[ht!]
+\plotone{figure1_tic16728252.pdf}
+\caption{(a) Phase-binned secondary eclipse of TIC 16728252 in each TESS sector, showing the progressive shift relative to the primary eclipse. (b) $e\cos\omega$ from per-sector TESS model fits (black), their linear trend (dashed), and the independent Gaia DR3 measurement at 2016.2 (red; 1$\sigma$ interval from the $\Delta\chi^2$ profile).\label{fig:1}}
+\end{figure}
+
+\begin{acknowledgments}
+This paper includes data collected by the TESS mission, funded by NASA's Science Mission Directorate, and obtained from MAST. This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC), whose funding has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. This research has made use of the SIMBAD database and the VizieR catalogue access tool, operated at CDS, Strasbourg, France. The analysis code was developed with the assistance of an AI model (Claude, Anthropic) under the author's direction. The author verified the data selection, validation tests and conclusions. Code and measurements are available at \url{https://github.com/artemii-kovkov/tic16728252-apsidal-motion}.
+\end{acknowledgments}
+
+\facilities{TESS, Gaia}
+
+\software{Astropy \citep{Astropy2013,Astropy2018,Astropy2022}, Astroquery \citep{Astroquery2019}, batman \citep{Kreidberg2015}, Lightkurve \citep{Lightkurve2018}, Matplotlib \citep{Matplotlib2007}, NumPy \citep{NumPy2020}, SciPy \citep{SciPy2020}, scikit-learn \citep{sklearn2011}, Tectonic}
+
+\begin{thebibliography}{}
+\bibitem[Astropy Collaboration et al.(2013)]{Astropy2013} Astropy Collaboration, Robitaille, T.~P., Tollerud, E.~J., et al. 2013, A\&A, 558, A33, doi:10.1051/0004-6361/201322068
+\bibitem[Astropy Collaboration et al.(2018)]{Astropy2018} Astropy Collaboration, Price-Whelan, A.~M., Sip\H{o}cz, B.~M., et al. 2018, AJ, 156, 123, doi:10.3847/1538-3881/aabc4f
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, Price-Whelan, A.~M., Lim, P.~L., et al. 2022, ApJ, 935, 167, doi:10.3847/1538-4357/ac7c74
+\bibitem[Baroch et al.(2021)]{Baroch2021} Baroch, D., Gim\'enez, A., Ribas, I., et al. 2021, A\&A, 649, A64, doi:10.1051/0004-6361/202040004
+\bibitem[Claret(2017)]{Claret2017} Claret, A. 2017, A\&A, 600, A30, doi:10.1051/0004-6361/201629705
+\bibitem[Claret \& Gim\'enez(2010)]{ClaretGimenez2010} Claret, A., \& Gim\'enez, A. 2010, A\&A, 519, A57, doi:10.1051/0004-6361/201014008
+\bibitem[Ginsburg et al.(2019)]{Astroquery2019} Ginsburg, A., Sip\H{o}cz, B.~M., Brasseur, C.~E., et al. 2019, AJ, 157, 98, doi:10.3847/1538-3881/aafc33
+\bibitem[Gaia Collaboration et al.(2023)]{Gaia2023} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al. 2023, A\&A, 674, A1, doi:10.1051/0004-6361/202243940
+\bibitem[Gim\'enez(1985)]{Gimenez1985} Gim\'enez, A. 1985, ApJ, 297, 405, doi:10.1086/163539
+\bibitem[Harris et al.(2020)]{NumPy2020} Harris, C.~R., Millman, K.~J., van der Walt, S.~J., et al. 2020, Nature, 585, 357, doi:10.1038/s41586-020-2649-2
+\bibitem[Hunter(2007)]{Matplotlib2007} Hunter, J.~D. 2007, CSE, 9, 90, doi:10.1109/MCSE.2007.55
+\bibitem[Kreidberg(2015)]{Kreidberg2015} Kreidberg, L. 2015, PASP, 127, 1161, doi:10.1086/683602
+\bibitem[Lightkurve Collaboration(2018)]{Lightkurve2018} Lightkurve Collaboration 2018, Astrophysics Source Code Library, ascl:1812.013
+\bibitem[MAST(2021)]{MAST_TESS} MAST 2021, TESS Light Curves -- All Sectors, STScI/MAST, doi:10.17909/t9-nmc8-f686
+\bibitem[Pedregosa et al.(2011)]{sklearn2011} Pedregosa, F., Varoquaux, G., Gramfort, A., et al. 2011, JMLR, 12, 2825
+\bibitem[Mowlavi et al.(2023)]{Mowlavi2023} Mowlavi, N., Holl, B., Lecoeur-Ta\"ibi, I., et al. 2023, A\&A, 674, A16, doi:10.1051/0004-6361/202245330
+\bibitem[Pr\v{s}a et al.(2022)]{Prsa2022} Pr\v{s}a, A., Kochoska, A., Conroy, K.~E., et al. 2022, ApJS, 258, 16, doi:10.3847/1538-4365/ac324a
+\bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003, doi:10.1117/1.JATIS.1.1.014003
+\bibitem[Sterne(1939)]{Sterne1939} Sterne, T.~E. 1939, MNRAS, 99, 451, doi:10.1093/mnras/99.5.451
+\bibitem[Thornton et al.(2026)]{Thornton2026} Thornton, M., Montet, B.~T., White, R., et al. 2026, MNRAS, in press, arXiv:2512.07934
+\bibitem[Virtanen et al.(2020)]{SciPy2020} Virtanen, P., Gommers, R., Oliphant, T.~E., et al. 2020, NatMe, 17, 261, doi:10.1038/s41592-019-0686-2
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+

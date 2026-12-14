@@ -1,0 +1,11 @@
+data_s14/
+sector14_lc.sh
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/p1top.png
+# внутренние рабочие заметки (не для публикации)
+paper/draft_RNAAS_TIC16728252.md
+paper/ПЕРЕВОД_и_план_отправки.md
+paper/ГОТОВНОСТЬ.md
