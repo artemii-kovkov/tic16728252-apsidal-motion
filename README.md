@@ -4,6 +4,10 @@ Code and measurements for the research note
 **"Apsidal Motion in the Eccentric Eclipsing Binary TIC 16728252 from TESS and Gaia Photometry"**
 (A. Kovkov; text in `paper/`).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25212285.svg)](https://doi.org/10.5281/zenodo.25212285)
+
+Archived version: Kovkov, A. (2026), *Apsidal motion in the eccentric eclipsing binary TIC 16728252: code and measurements*, v1.0.0, Zenodo, [doi:10.5281/zenodo.25212285](https://doi.org/10.5281/zenodo.25212285). Author ORCID: [0009-0008-0584-1470](https://orcid.org/0009-0008-0584-1470).
+
 The analysis code was developed with the assistance of an AI model (Claude, Anthropic) under the author's direction. The author checked every step.
 
 ## Main result
